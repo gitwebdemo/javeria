@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Questionnaire — Tribal Victimization &amp; Ecological Degradation</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 13pt;
+      line-height: 1.6;
+      background: #f5f5f5;
+      color: #1a1a1a;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    }
+
+    /* ── Header ── */
+    .header { text-align: center; margin-bottom: 1.2rem; }
+    .header h1 { font-size: 1.5rem; text-transform: uppercase; letter-spacing: .04em; }
+    .header h2 { font-size: 1.1rem; margin-top: .3rem; }
+    .header p  { font-size: .9rem; margin-top: .25rem; color: #444; }
+    hr.thick  { border: none; border-top: 2px solid #1a1a1a; margin: .8rem 0; }
+    hr.thin   { border: none; border-top: 1px solid #888; margin: .6rem 0; }
+
+    /* ── Instructions ── */
+    .instructions { font-size: .92rem; margin-bottom: 1rem; }
+    .instructions ul { padding-left: 1.4rem; }
+    .instructions li { margin-bottom: .25rem; }
+
+    /* ── Sections ── */
+    .section-title {
+      font-size: 1rem;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin: 1.6rem 0 .8rem;
+      padding-bottom: .25rem;
+      border-bottom: 1px solid #ccc;
+    }
+
+    /* ── Questions ── */
+    .question { margin-bottom: 1.2rem; }
+    .question label.qlabel {
+      font-weight: bold;
+      display: block;
+      margin-bottom: .3rem;
+    }
+
+    /* Checkbox / radio lists */
+    .option-list { list-style: none; padding: 0; }
+    .option-list li { margin-bottom: .3rem; display: flex; align-items: baseline; gap: .5rem; }
+    .option-list input[type="checkbox"],
+    .option-list input[type="radio"] { flex-shrink: 0; width: 1em; height: 1em; cursor: pointer; }
+    .option-list .other-input { border: none; border-bottom: 1px solid #555; width: 14rem; font-family: inherit; font-size: inherit; outline: none; background: transparent; }
+
+    /* ── Likert table ── */
+    .likert-wrap { overflow-x: auto; margin-top: .4rem; }
+    table.likert {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .92rem;
+    }
+    table.likert th, table.likert td {
+      border: 1px solid #bbb;
+      padding: .45rem .5rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.likert th:first-child,
+    table.likert td:first-child { text-align: left; width: 68%; }
+    table.likert thead th { background: #f0f0f0; font-weight: bold; }
+    table.likert tbody tr:nth-child(even) { background: #fafafa; }
+    table.likert input[type="radio"] { cursor: pointer; width: 1.1em; height: 1.1em; }
+
+    /* Scale legend */
+    .scale-legend { font-size: .87rem; margin-bottom: .4rem; color: #333; }
+    .scale-legend span { margin-right: .8rem; }
+
+    /* Open-ended */
+    .open-ended textarea {
+      width: 100%;
+      min-height: 90px;
+      border: 1px solid #bbb;
+      border-radius: 3px;
+      padding: .4rem .5rem;
+      font-family: inherit;
+      font-size: inherit;
+      resize: vertical;
+      background: #fefefe;
+    }
+    .open-ended textarea:focus { outline: 2px solid #2a5db0; }
+
+    /* ── Submit ── */
+    .submit-wrap { text-align: center; margin-top: 2rem; }
+    button.submit-btn {
+      background: #2a5db0;
+      color: #fff;
+      border: none;
+      padding: .75rem 2.5rem;
+      font-size: 1rem;
+      font-family: inherit;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: .03em;
+    }
+    button.submit-btn:hover { background: #1d4690; }
+    button.submit-btn:disabled { background: #888; cursor: not-allowed; }
+
+    /* ── Status messages ── */
+    #status-msg {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 1.2rem;
+      border-radius: 4px;
+      font-size: .95rem;
+    }
+    #status-msg.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    #status-msg.error   { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+    /* ── Footer ── */
+    .footer { text-align: center; font-style: italic; margin-top: 1.8rem; font-size: .9rem; color: #444; }
+
+    @media (max-width: 600px) {
+      .page { padding: 1.2rem 1rem; }
+      table.likert th:first-child, table.likert td:first-child { width: 55%; font-size: .8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ════════════════════════════════════════ HEADER -->
+  <div class="header">
+    <h1>Research Questionnaire</h1>
+    <h2>Tribal Victimization and Ecological Degradation<br>in Post-Colonial Indian English Fiction</h2>
+    <p>A Study of Selected Works by Roy, Ghosh, Sinha, Devi, Pariat, and Shekhar</p>
+    <p>Ph.D. Research Thesis &mdash; Department of English Literature</p>
+    <hr class="thick" />
+  </div>
+
+  <div class="instructions">
+    <p><strong>Purpose:</strong> This questionnaire forms part of a doctoral research study examining how post-colonial Indian English fiction represents the intersection of tribal victimization and ecological degradation. Your responses will directly contribute to the empirical findings of this thesis. Data are used for academic purposes only and treated with complete confidentiality.</p>
+    <br/>
+    <p><strong>Instructions:</strong></p>
+    <ul>
+      <li>Read each item carefully before responding.</li>
+      <li>For rating items, select the number that best reflects your view.</li>
+      <li>For open-ended items, type your response in the text box provided.</li>
+      <li>There are no right or wrong answers &mdash; please respond honestly.</li>
+      <li>Estimated completion time: <strong>20 minutes</strong>.</li>
+      <li>Participation is entirely voluntary and anonymous.</li>
+    </ul>
+  </div>
+  <hr class="thin" />
+
+  <form id="questionnaireForm" novalidate>
+
+    <!-- ════════════════ SECTION A: RESPONDENT PROFILE -->
+    <div class="section-title">Section A: Respondent Profile</div>
+
+    <div class="question">
+      <label class="qlabel">A1. Please indicate your current academic / professional role:</label>
+      <ul class="option-list">
+        <li><input type="checkbox" name="A1" value="Faculty/Lecturer/Associate Professor/Professor"> Faculty / Lecturer / Associate Professor / Professor</li>
+        <li><input type="checkbox" name="A1" value="Ph.D./M.Phil. Research Scholar"> Ph.D. / M.Phil. Research Scholar</li>
+        <li><input type="checkbox" name="A1" value="Postgraduate Student (M.A./M.Sc.)"> Postgraduate Student (M.A. / M.Sc.)</li>
+        <li><input type="checkbox" name="A1" value="Undergraduate Student"> Undergraduate Student</li>
+        <li><input type="checkbox" name="A1" value="Environmental Researcher/Journalist/Activist"> Environmental Researcher / Journalist / Activist</li>
+        <li>
+          <input type="checkbox" name="A1" value="Other"> General Reader / Other:
+          <input type="text" class="other-input" name="A1_other" placeholder="please specify" />
+        </li>
+      </ul>
+    </div>
+
+    <div class="question">
+      <label class="qlabel">A2. Primary field of study or professional specialization:</label>
+      <ul class="option-list">
+        <li><input type="checkbox" name="A2" value="English/Comparative Literature"> English / Comparative Literature</li>
+        <li><input type="checkbox" name="A2" value="Environmental Studies/Ecology/Geography"> Environmental Studies / Ecology / Geography</li>
+        <li><input type="checkbox" name="A2" value="Sociology/Anthropology/Cultural Studies"> Sociology / Anthropology / Cultural Studies</li>
+        <li><input type="checkbox" name="A2" value="History/Political Science/Law"> History / Political Science / Law</li>
+        <li>
+          <input type="checkbox" name="A2" value="Other"> Other:
+          <input type="text" class="other-input" name="A2_other" placeholder="please specify" />
+        </li>
+      </ul>
+    </div>
+
+    <div class="question">
+      <label class="qlabel">A3. Which of the following texts have you read? <em>(Tick all that apply)</em></label>
+      <ul class="option-list">
+        <li><input type="checkbox" name="A3" value="The Ministry of Utmost Happiness - Roy (2017)"> <em>The Ministry of Utmost Happiness</em> &mdash; Arundhati Roy (2017)</li>
+        <li><input type="checkbox" name="A3" value="The Hungry Tide - Ghosh (2004)"> <em>The Hungry Tide</em> &mdash; Amitav Ghosh (2004)</li>
+        <li><input type="checkbox" name="A3" value="Gun Island - Ghosh (2019)"> <em>Gun Island</em> &mdash; Amitav Ghosh (2019)</li>
+        <li><input type="checkbox" name="A3" value="Animal's People - Sinha (2007)"> <em>Animal's People</em> &mdash; Indra Sinha (2007)</li>
+        <li><input type="checkbox" name="A3" value="Imaginary Maps - Devi/Spivak (1995)"> <em>Imaginary Maps</em> &mdash; Mahasweta Devi, Trans. G.C. Spivak (1995)</li>
+        <li><input type="checkbox" name="A3" value="Everything the Light Touches - Pariat (2022)"> <em>Everything the Light Touches</em> &mdash; Janice Pariat (2022)</li>
+        <li><input type="checkbox" name="A3" value="The Adivasi Will Not Dance - Shekhar (2015)"> <em>The Adivasi Will Not Dance</em> &mdash; Hansda Sowvendra Shekhar (2015)</li>
+        <li><input type="checkbox" name="A3" value="None of the above"> None of the above</li>
+      </ul>
+    </div>
+
+    <div class="question">
+      <label class="qlabel">A4. How long have you been engaged with post-colonial Indian English fiction?</label>
+      <ul class="option-list">
+        <li><input type="radio" name="A4" value="Less than 1 year"> Less than 1 year</li>
+        <li><input type="radio" name="A4" value="1–3 years"> 1&ndash;3 years</li>
+        <li><input type="radio" name="A4" value="3–5 years"> 3&ndash;5 years</li>
+        <li><input type="radio" name="A4" value="More than 5 years"> More than 5 years</li>
+      </ul>
+    </div>
+
+    <hr class="thin" />
+
+    <!-- ════════════════ SECTION B: ECOLOGICAL REPRESENTATION -->
+    <div class="section-title">Section B: Ecological Representation</div>
+
+    <div class="scale-legend">
+      <strong>Rating Scale:</strong>
+      <span><strong>1</strong> = Strongly Disagree</span>
+      <span><strong>2</strong> = Disagree</span>
+      <span><strong>3</strong> = Neutral</span>
+      <span><strong>4</strong> = Agree</span>
+      <span><strong>5</strong> = Strongly Agree</span>
+    </div>
+
+    <div class="likert-wrap">
+      <table class="likert">
+        <thead>
+          <tr>
+            <th>Statement</th>
+            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>B1.</strong> The selected novels effectively portray ecological degradation as a <em>central concern</em>, not merely a background setting.</td>
+            <td><input type="radio" name="B1" value="1" required></td>
+            <td><input type="radio" name="B1" value="2"></td>
+            <td><input type="radio" name="B1" value="3"></td>
+            <td><input type="radio" name="B1" value="4"></td>
+            <td><input type="radio" name="B1" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>B2.</strong> Environmental decline in these texts is presented as a consequence of industrial and developmental activity, not natural processes alone.</td>
+            <td><input type="radio" name="B2" value="1" required></td>
+            <td><input type="radio" name="B2" value="2"></td>
+            <td><input type="radio" name="B2" value="3"></td>
+            <td><input type="radio" name="B2" value="4"></td>
+            <td><input type="radio" name="B2" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>B3.</strong> Non-human environments (forests, rivers, tidal lands) function as meaningful presences with ethical weight in the narratives.</td>
+            <td><input type="radio" name="B3" value="1" required></td>
+            <td><input type="radio" name="B3" value="2"></td>
+            <td><input type="radio" name="B3" value="3"></td>
+            <td><input type="radio" name="B3" value="4"></td>
+            <td><input type="radio" name="B3" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>B4.</strong> The novels represent ecological damage as a form of &ldquo;slow violence&rdquo; unfolding gradually across generations.</td>
+            <td><input type="radio" name="B4" value="1" required></td>
+            <td><input type="radio" name="B4" value="2"></td>
+            <td><input type="radio" name="B4" value="3"></td>
+            <td><input type="radio" name="B4" value="4"></td>
+            <td><input type="radio" name="B4" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>B5.</strong> Reading these texts has increased my awareness of ecological crises affecting forested and tribal regions of India.</td>
+            <td><input type="radio" name="B5" value="1" required></td>
+            <td><input type="radio" name="B5" value="2"></td>
+            <td><input type="radio" name="B5" value="3"></td>
+            <td><input type="radio" name="B5" value="4"></td>
+            <td><input type="radio" name="B5" value="5"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="question open-ended" style="margin-top:.9rem">
+      <label class="qlabel">B6. <em>(Open-ended)</em> Which text most powerfully represents ecological degradation, and how? Please write 3&ndash;5 sentences.</label>
+      <textarea name="B6" rows="5" placeholder="Your response..."></textarea>
+    </div>
+
+    <hr class="thin" />
+
+    <!-- ════════════════ SECTION C: TRIBAL VICTIMIZATION -->
+    <div class="section-title">Section C: Tribal Victimization</div>
+
+    <div class="scale-legend">
+      <strong>Rating Scale:</strong>
+      <span><strong>1</strong> = Strongly Disagree</span>
+      <span><strong>2</strong> = Disagree</span>
+      <span><strong>3</strong> = Neutral</span>
+      <span><strong>4</strong> = Agree</span>
+      <span><strong>5</strong> = Strongly Agree</span>
+    </div>
+
+    <div class="likert-wrap">
+      <table class="likert">
+        <thead>
+          <tr>
+            <th>Statement</th>
+            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>C1.</strong> The selected texts represent tribal/Adivasi communities as experiencing systematic structural harm through displacement, dispossession, and cultural erosion.</td>
+            <td><input type="radio" name="C1" value="1" required></td>
+            <td><input type="radio" name="C1" value="2"></td>
+            <td><input type="radio" name="C1" value="3"></td>
+            <td><input type="radio" name="C1" value="4"></td>
+            <td><input type="radio" name="C1" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>C2.</strong> Tribal characters in these novels are portrayed as agents of resistance and cultural continuity, not merely as passive victims.</td>
+            <td><input type="radio" name="C2" value="1" required></td>
+            <td><input type="radio" name="C2" value="2"></td>
+            <td><input type="radio" name="C2" value="3"></td>
+            <td><input type="radio" name="C2" value="4"></td>
+            <td><input type="radio" name="C2" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>C3.</strong> The novels expose the failure of the Indian state and legal system to adequately protect tribal rights and livelihoods.</td>
+            <td><input type="radio" name="C3" value="1" required></td>
+            <td><input type="radio" name="C3" value="2"></td>
+            <td><input type="radio" name="C3" value="3"></td>
+            <td><input type="radio" name="C3" value="4"></td>
+            <td><input type="radio" name="C3" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>C4.</strong> The literary representation of tribal communities in these texts reflects the lived realities of Adivasi populations in contemporary India.</td>
+            <td><input type="radio" name="C4" value="1" required></td>
+            <td><input type="radio" name="C4" value="2"></td>
+            <td><input type="radio" name="C4" value="3"></td>
+            <td><input type="radio" name="C4" value="4"></td>
+            <td><input type="radio" name="C4" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>C5.</strong> Reading these texts changed or deepened my understanding of tribal marginalization in contemporary India.</td>
+            <td><input type="radio" name="C5" value="1" required></td>
+            <td><input type="radio" name="C5" value="2"></td>
+            <td><input type="radio" name="C5" value="3"></td>
+            <td><input type="radio" name="C5" value="4"></td>
+            <td><input type="radio" name="C5" value="5"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="question open-ended" style="margin-top:.9rem">
+      <label class="qlabel">C6. <em>(Open-ended)</em> Can English-language fiction by non-tribal authors adequately represent tribal experience? Please explain your view.</label>
+      <textarea name="C6" rows="5" placeholder="Your response..."></textarea>
+    </div>
+
+    <hr class="thin" />
+
+    <!-- ════════════════ SECTION D: INTERSECTION -->
+    <div class="section-title">Section D: Intersection of Ecology and Tribal Victimization</div>
+
+    <div class="scale-legend">
+      <strong>Rating Scale:</strong>
+      <span><strong>1</strong> = Strongly Disagree</span>
+      <span><strong>2</strong> = Disagree</span>
+      <span><strong>3</strong> = Neutral</span>
+      <span><strong>4</strong> = Agree</span>
+      <span><strong>5</strong> = Strongly Agree</span>
+    </div>
+
+    <div class="likert-wrap">
+      <table class="likert">
+        <thead>
+          <tr>
+            <th>Statement</th>
+            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>D1.</strong> In the selected texts, ecological degradation and tribal victimization are portrayed as <em>interconnected</em> rather than separate phenomena.</td>
+            <td><input type="radio" name="D1" value="1" required></td>
+            <td><input type="radio" name="D1" value="2"></td>
+            <td><input type="radio" name="D1" value="3"></td>
+            <td><input type="radio" name="D1" value="4"></td>
+            <td><input type="radio" name="D1" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>D2.</strong> Extractive development (mining, deforestation, dams) is the primary connecting cause linking environmental destruction to tribal displacement in these novels.</td>
+            <td><input type="radio" name="D2" value="1" required></td>
+            <td><input type="radio" name="D2" value="2"></td>
+            <td><input type="radio" name="D2" value="3"></td>
+            <td><input type="radio" name="D2" value="4"></td>
+            <td><input type="radio" name="D2" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>D3.</strong> The novels suggest that resolving ecological crisis in India requires simultaneously addressing tribal land rights and political representation.</td>
+            <td><input type="radio" name="D3" value="1" required></td>
+            <td><input type="radio" name="D3" value="2"></td>
+            <td><input type="radio" name="D3" value="3"></td>
+            <td><input type="radio" name="D3" value="4"></td>
+            <td><input type="radio" name="D3" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>D4.</strong> Indigenous ecological knowledge (as represented in the texts) offers a viable ethical alternative to dominant models of development and resource management.</td>
+            <td><input type="radio" name="D4" value="1" required></td>
+            <td><input type="radio" name="D4" value="2"></td>
+            <td><input type="radio" name="D4" value="3"></td>
+            <td><input type="radio" name="D4" value="4"></td>
+            <td><input type="radio" name="D4" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>D5.</strong> These literary texts reveal connections between social injustice and environmental harm that policy documents or news media often miss.</td>
+            <td><input type="radio" name="D5" value="1" required></td>
+            <td><input type="radio" name="D5" value="2"></td>
+            <td><input type="radio" name="D5" value="3"></td>
+            <td><input type="radio" name="D5" value="4"></td>
+            <td><input type="radio" name="D5" value="5"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="question open-ended" style="margin-top:.9rem">
+      <label class="qlabel">D6. <em>(Open-ended)</em> Can you identify a specific scene, character, or passage from any primary text where ecological and tribal concerns are powerfully linked? Please describe it briefly.</label>
+      <textarea name="D6" rows="5" placeholder="Your response..."></textarea>
+    </div>
+
+    <hr class="thin" />
+
+    <!-- ════════════════ SECTION E: THEORETICAL FRAMEWORK -->
+    <div class="section-title">Section E: Theoretical Framework Effectiveness</div>
+
+    <div class="scale-legend">
+      <strong>Rating Scale:</strong>
+      <span><strong>1</strong> = Strongly Disagree</span>
+      <span><strong>2</strong> = Disagree</span>
+      <span><strong>3</strong> = Neutral</span>
+      <span><strong>4</strong> = Agree</span>
+      <span><strong>5</strong> = Strongly Agree</span>
+    </div>
+
+    <div class="likert-wrap">
+      <table class="likert">
+        <thead>
+          <tr>
+            <th>Statement</th>
+            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>E1.</strong> Ecocriticism (the study of literature-environment relations) is a useful framework for analysing post-colonial Indian fiction.</td>
+            <td><input type="radio" name="E1" value="1" required></td>
+            <td><input type="radio" name="E1" value="2"></td>
+            <td><input type="radio" name="E1" value="3"></td>
+            <td><input type="radio" name="E1" value="4"></td>
+            <td><input type="radio" name="E1" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>E2.</strong> Postcolonial ecocriticism (linking colonial history with ecological exploitation) provides important additional insight beyond conventional ecocriticism alone.</td>
+            <td><input type="radio" name="E2" value="1" required></td>
+            <td><input type="radio" name="E2" value="2"></td>
+            <td><input type="radio" name="E2" value="3"></td>
+            <td><input type="radio" name="E2" value="4"></td>
+            <td><input type="radio" name="E2" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>E3.</strong> Subaltern studies (focusing on marginalized voices and agency) adds necessary depth to the analysis of tribal communities in these texts.</td>
+            <td><input type="radio" name="E3" value="1" required></td>
+            <td><input type="radio" name="E3" value="2"></td>
+            <td><input type="radio" name="E3" value="3"></td>
+            <td><input type="radio" name="E3" value="4"></td>
+            <td><input type="radio" name="E3" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>E4.</strong> An integrated framework combining all three approaches is more effective than using any single theoretical lens alone.</td>
+            <td><input type="radio" name="E4" value="1" required></td>
+            <td><input type="radio" name="E4" value="2"></td>
+            <td><input type="radio" name="E4" value="3"></td>
+            <td><input type="radio" name="E4" value="4"></td>
+            <td><input type="radio" name="E4" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>E5.</strong> These theoretical frameworks are well suited to Indian literary and social contexts, not just Euro-American ones.</td>
+            <td><input type="radio" name="E5" value="1" required></td>
+            <td><input type="radio" name="E5" value="2"></td>
+            <td><input type="radio" name="E5" value="3"></td>
+            <td><input type="radio" name="E5" value="4"></td>
+            <td><input type="radio" name="E5" value="5"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="question open-ended" style="margin-top:.9rem">
+      <label class="qlabel">E6. <em>(Open-ended)</em> Which theoretical approach do you find most relevant to post-colonial Indian environmental fiction, and why? Are there alternative frameworks you would recommend?</label>
+      <textarea name="E6" rows="5" placeholder="Your response..."></textarea>
+    </div>
+
+    <hr class="thin" />
+
+    <!-- ════════════════ SECTION F: SOCIAL AND POLITICAL SIGNIFICANCE -->
+    <div class="section-title">Section F: Social and Political Significance</div>
+
+    <div class="scale-legend">
+      <strong>Rating Scale:</strong>
+      <span><strong>1</strong> = Strongly Disagree</span>
+      <span><strong>2</strong> = Disagree</span>
+      <span><strong>3</strong> = Neutral</span>
+      <span><strong>4</strong> = Agree</span>
+      <span><strong>5</strong> = Strongly Agree</span>
+    </div>
+
+    <div class="likert-wrap">
+      <table class="likert">
+        <thead>
+          <tr>
+            <th>Statement</th>
+            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>F1.</strong> Post-colonial Indian fiction plays an important role in raising public awareness about tribal rights and environmental justice.</td>
+            <td><input type="radio" name="F1" value="1" required></td>
+            <td><input type="radio" name="F1" value="2"></td>
+            <td><input type="radio" name="F1" value="3"></td>
+            <td><input type="radio" name="F1" value="4"></td>
+            <td><input type="radio" name="F1" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>F2.</strong> Literature is an effective medium for generating empathy and ethical attention toward issues of ecological and social injustice.</td>
+            <td><input type="radio" name="F2" value="1" required></td>
+            <td><input type="radio" name="F2" value="2"></td>
+            <td><input type="radio" name="F2" value="3"></td>
+            <td><input type="radio" name="F2" value="4"></td>
+            <td><input type="radio" name="F2" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>F3.</strong> Academic literary research can make a meaningful contribution to environmental and social justice discourse in India.</td>
+            <td><input type="radio" name="F3" value="1" required></td>
+            <td><input type="radio" name="F3" value="2"></td>
+            <td><input type="radio" name="F3" value="3"></td>
+            <td><input type="radio" name="F3" value="4"></td>
+            <td><input type="radio" name="F3" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>F4.</strong> The current corpus of Indian English fiction is sufficiently diverse to represent the full range of tribal experiences across India's regions.</td>
+            <td><input type="radio" name="F4" value="1" required></td>
+            <td><input type="radio" name="F4" value="2"></td>
+            <td><input type="radio" name="F4" value="3"></td>
+            <td><input type="radio" name="F4" value="4"></td>
+            <td><input type="radio" name="F4" value="5"></td>
+          </tr>
+          <tr>
+            <td><strong>F5.</strong> Scholars of literature have a responsibility to engage with the social and political implications of the texts they study.</td>
+            <td><input type="radio" name="F5" value="1" required></td>
+            <td><input type="radio" name="F5" value="2"></td>
+            <td><input type="radio" name="F5" value="3"></td>
+            <td><input type="radio" name="F5" value="4"></td>
+            <td><input type="radio" name="F5" value="5"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="question open-ended" style="margin-top:.9rem">
+      <label class="qlabel">F6. <em>(Open-ended)</em> What should the relationship be between literary criticism and social/environmental activism? Does fiction carry a responsibility beyond aesthetic achievement?</label>
+      <textarea name="F6" rows="5" placeholder="Your response..."></textarea>
+    </div>
+
+    <div class="question open-ended" style="margin-top:.9rem">
+      <label class="qlabel">F7. <em>(Open-ended)</em> Please share any additional comments, observations, or suggestions regarding this research area.</label>
+      <textarea name="F7" rows="5" placeholder="Your response..."></textarea>
+    </div>
+
+    <!-- ════════════════ SUBMIT -->
+    <div class="submit-wrap">
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Response</button>
+    </div>
+
+    <div id="status-msg"></div>
+
+  </form>
+
+  <hr class="thick" style="margin-top:1.5rem" />
+  <div class="footer">
+    <p>Thank you for taking the time to complete this questionnaire.</p>
+    <p>Your contribution is greatly valued and will directly inform the research findings.</p>
+    <p style="margin-top:.3rem">All responses are anonymous and confidential.</p>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════ SCRIPT ════════════════════════════════════ -->
+<script>
+  // ── CONFIGURATION ──────────────────────────────────────────────────────────────
+  // Paste your deployed Apps Script Web App URL here after deploying Code.gs
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvGOiytrb1ePnljkIz0Bkkm2A6AQDvPS8MV4dYaF56xVACdf4hwDEq8YzQCcOv1mJTMQ/exec";
+  // ───────────────────────────────────────────────────────────────────────────────
+
+  const form   = document.getElementById("questionnaireForm");
+  const btn    = document.getElementById("submitBtn");
+  const status = document.getElementById("status-msg");
+
+  function showStatus(msg, type) {
+    status.textContent = msg;
+    status.className   = type;
+    status.style.display = "block";
+    status.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // Collect all checkbox groups into comma-separated strings
+  function collectCheckboxGroup(name) {
+    const checked = [...form.querySelectorAll(`input[name="${name}"]:checked`)]
+                      .map(el => el.value);
+    return checked.join("; ");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE") {
+      showStatus("Configuration error: please set APPS_SCRIPT_URL in questionnaire.html before deploying.", "error");
+      return;
+    }
+
+    // ── Build payload ──
+    const data = {
+      timestamp: new Date().toISOString(),
+
+      // Section A
+      A1: collectCheckboxGroup("A1") + (form.A1_other.value.trim() ? " [Other: " + form.A1_other.value.trim() + "]" : ""),
+      A2: collectCheckboxGroup("A2") + (form.A2_other.value.trim() ? " [Other: " + form.A2_other.value.trim() + "]" : ""),
+      A3: collectCheckboxGroup("A3"),
+      A4: form.A4.value || "",
+
+      // Section B
+      B1: form.B1.value || "", B2: form.B2.value || "", B3: form.B3.value || "",
+      B4: form.B4.value || "", B5: form.B5.value || "", B6: form.B6.value.trim(),
+
+      // Section C
+      C1: form.C1.value || "", C2: form.C2.value || "", C3: form.C3.value || "",
+      C4: form.C4.value || "", C5: form.C5.value || "", C6: form.C6.value.trim(),
+
+      // Section D
+      D1: form.D1.value || "", D2: form.D2.value || "", D3: form.D3.value || "",
+      D4: form.D4.value || "", D5: form.D5.value || "", D6: form.D6.value.trim(),
+
+      // Section E
+      E1: form.E1.value || "", E2: form.E2.value || "", E3: form.E3.value || "",
+      E4: form.E4.value || "", E5: form.E5.value || "", E6: form.E6.value.trim(),
+
+      // Section F
+      F1: form.F1.value || "", F2: form.F2.value || "", F3: form.F3.value || "",
+      F4: form.F4.value || "", F5: form.F5.value || "",
+      F6: form.F6.value.trim(), F7: form.F7.value.trim()
+    };
+
+    btn.disabled    = true;
+    btn.textContent = "Submitting…";
+    showStatus("Sending your response, please wait…", "");
+
+    // Apps Script requires a no-cors fetch to avoid preflight issues
+    fetch(APPS_SCRIPT_URL, {
+      method:  "POST",
+      mode:    "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify(data)
+    })
+    .then(() => {
+      // no-cors means we can't read the response body, but a resolved promise means the request reached Google
+      form.reset();
+      btn.style.display = "none";
+      showStatus("Thank you! Your response has been submitted successfully.", "success");
+    })
+    .catch(err => {
+      console.error(err);
+      btn.disabled    = false;
+      btn.textContent = "Submit Response";
+      showStatus("Submission failed. Please check your internet connection and try again.", "error");
+    });
+  });
+</script>
+</body>
+</html>
